@@ -39,7 +39,7 @@ export default async function Navigation() {
                 className="rounded-full h-8"
                 referrerPolicy="no-referrer"
               />
-              {session?.user?.name}
+              {session?.user.name}
             </Link>
           ) : (
             <Link

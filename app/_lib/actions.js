@@ -31,7 +31,7 @@ export async function updateProfile(formData) {
     console.error(error);
     throw new Error("Booking could not be updated");
   }
-  revalidatePath("/account");
+  revalidatePath("/account/profile");
 }
 
 export async function deleteReservation(id) {
