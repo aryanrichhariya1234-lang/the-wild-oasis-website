@@ -1,4 +1,4 @@
-import Reservattion from "@/app/_components/Reservattion";
+import Reservattion from "@/app/_components/Reservation";
 import Spinner from "@/app/_components/Spinner";
 import TextExpander from "@/app/_components/TextExpander";
 import {

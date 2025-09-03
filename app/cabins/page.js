@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Spinner from "../_components/Spinner";
 import CabinList from "../_components/CabinList";
 import Filter from "@/app/_components/Filter.js";
+import ReservationReminder from "../_components/ReservationReminder";
 export const metadata = {
   title: "Cabins",
 };
@@ -30,6 +31,7 @@ export default function Page({ searchParams }) {
 
       <Suspense fallback={<Spinner key={filter} />}>
         <CabinList filter={filter} />
+        <ReservationReminder />
       </Suspense>
     </div>
   );

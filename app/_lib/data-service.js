@@ -66,7 +66,7 @@ export async function getGuest(email) {
 export async function getBooking(id) {
   const { data, error, count } = await supabase
     .from("bookings")
-    .select("*")
+    .select("*,cabins(*)")
     .eq("id", id)
     .single();
 
@@ -87,6 +87,21 @@ export async function getBookings(guestId) {
     )
     .eq("guestId", guestId)
     .order("startDate");
+
+  if (error) {
+    console.error(error);
+    throw new Error("Bookings could not get loaded");
+  }
+
+  return data;
+}
+
+export async function getAllBookings(cabinId) {
+  const { data, error } = await supabase
+    .from("bookings")
+    // We actually also need data on the cabins as well. But let's ONLY take the data that we actually need, in order to reduce downloaded data.
+    .select("startDate, endDate")
+    .eq("cabinId", cabinId);
 
   if (error) {
     console.error(error);

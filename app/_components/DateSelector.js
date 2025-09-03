@@ -1,7 +1,11 @@
 "use client";
 
-import { isWithinInterval } from "date-fns";
-import { useState } from "react";
+import {
+  differenceInDays,
+  isPast,
+  isSameDay,
+  isWithinInterval,
+} from "date-fns";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/style.css";
 import { useReservation } from "./ReservationContext";
@@ -16,13 +20,16 @@ function isAlreadyBooked(range, datesArr) {
   );
 }
 
-function DateSelector({ cabin, settings }) {
-  const { range, setRange } = useReservation();
+function DateSelector({ cabin, settings, booking }) {
+  const { range, setRange, resetRange } = useReservation();
   // CHANGE
 
-  const { regularPrice, discount, numNights, cabinPrice } = cabin;
+  const { regularPrice, discount } = cabin;
 
+  const displayRange = isAlreadyBooked(range, booking) ? {} : range;
   // SETTINGS
+  const numNights = differenceInDays(displayRange.to, displayRange.from);
+  const cabinPrice = numNights * (regularPrice - discount);
   const { minBookingLength, maxBookingLength } = settings;
 
   return (
@@ -35,7 +42,10 @@ function DateSelector({ cabin, settings }) {
         startMonth={new Date()}
         onSelect={(range) => setRange(range)}
         fromDate={new Date()}
-        selected={range}
+        disabled={(curDate) =>
+          isPast(curDate) || booking.some((date) => isSameDay(date, curDate))
+        }
+        selected={displayRange}
         toYear={new Date().getFullYear() + 5}
         captionLayout="dropdown"
         numberOfMonths={2}
